@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+dist/
+*.crystalqc
+
+# Local spectra and project instructions
+/Example PSI spectra/
+/Example RSI spectra/
+/Background and requirements.txt
+/[Rr]equirements.txt
+/[Rr]equirements.md
+AGENTS.md
+AGENTS.override.md
+[Aa]gent[ _-][Pp]rompt*.txt
+[Aa]gent[ _-][Pp]rompt*.md
+*.prompt.md

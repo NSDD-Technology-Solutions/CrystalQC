@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrystalQC</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <main>
+    <section id="intake" aria-label="Import exports">
+      <h1 class="brand intake-brand">CrystalQC</h1>
+      <button id="drop" type="button">
+        <span class="upload-mark" aria-hidden="true">↑</span>
+        <span>Drag and drop .N42 spectra</span>
+      </button>
+      <input type="file" id="files" accept=".n42,.xml" multiple hidden>
+      <ul id="loaded" aria-label="Loaded exports" hidden></ul>
+      <div class="actions">
+        <button id="open" type="button">Open session</button>
+        <button id="next" type="button" class="primary" disabled>Next</button>
+      </div>
+      <section class="procedure-links" aria-labelledby="procedure-links-title">
+        <h2 id="procedure-links-title">Cracked crystal checkout procedures</h2>
+        <div class="procedure-actions">
+          <button type="button" data-procedure="psi" aria-haspopup="dialog">View PSI PERM procedure</button>
+          <button type="button" data-procedure="rsi" aria-haspopup="dialog">View RSI RS-700 procedure</button>
+        </div>
+      </section>
+    </section>
+    <section id="overview" aria-labelledby="overview-title" hidden>
+      <header class="review-header">
+        <h1 id="overview-title" class="brand" tabindex="-1">Crystal quality</h1>
+        <button id="manage-exports" type="button">Manage exports</button>
+      </header>
+      <div id="overview-systems"></div>
+    </section>
+    <section id="results" hidden>
+      <header class="review-header">
+        <div class="review-brand"><h1 class="brand">CrystalQC</h1><p id="checkout-type"></p></div>
+        <div class="actions">
+          <button id="back" type="button">All crystals</button>
+          <button id="save" type="button" class="primary">Save session</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <aside class="review-sidebar">
+          <h2 class="review-system">Detector system</h2>
+          <p id="system" class="review-system-id"></p>
+          <section class="session-score" aria-labelledby="detector-total-title" aria-live="polite">
+            <h2 id="detector-total-title">Detector total score</h2>
+            <strong id="session-score">Pending</strong>
+            <p id="session-progress"></p>
+          </section>
+          <div id="detectors" aria-label="Loaded detectors"></div>
+        </aside>
+        <article class="review-content">
+          <div class="crystal-heading">
+            <div><h2 id="target" tabindex="-1"></h2><p id="filename"></p></div>
+            <button id="show-spectrum" type="button" aria-expanded="false" aria-controls="spectral-panel" disabled>View spectrum</button>
+          </div>
+          <figure class="timeline-figure">
+            <figcaption id="timeline-caption">Count rate near 662 keV</figcaption>
+            <ul id="timeline-legend" aria-label="Interval colors">
+              <li><span class="interval-swatch foreground-swatch" aria-hidden="true"></span>Foreground (source on)</li>
+              <li><span class="interval-swatch background-swatch" aria-hidden="true"></span>Background (source off)</li>
+              <li id="timeline-draft-key" hidden><span class="interval-swatch draft-swatch" aria-hidden="true"></span><span id="timeline-draft-label"></span></li>
+            </ul>
+            <canvas id="timeline" role="img" aria-label="Selected detector count rate over time" aria-describedby="timeline-legend"></canvas>
+          </figure>
+          <div class="windows interval-actions">
+            <div class="interval-choice">
+              <label for="on">Source-on interval (UTC)</label>
+              <div><select id="on"></select><button id="edit-on" type="button" aria-label="Set source-on interval manually" aria-expanded="false" aria-controls="manual-editor">Set manually</button></div>
+            </div>
+            <div class="interval-choice">
+              <label for="off">Source-off interval (UTC)</label>
+              <div><select id="off"></select><button id="edit-off" type="button" aria-label="Set source-off interval manually" aria-expanded="false" aria-controls="manual-editor">Set manually</button></div>
+            </div>
+            <button id="confirm" type="button" class="primary">Confirm intervals</button>
+          </div>
+          <section id="manual-editor" aria-labelledby="manual-title" hidden>
+            <h3 id="manual-title"></h3>
+            <p>Drag across the count-rate plot or choose the first and last frame below.</p>
+            <div class="windows">
+              <label id="manual-recording-choice" hidden>Use entire recording<select id="manual-recording"></select></label>
+              <label>First frame (UTC)<select id="manual-start"></select></label>
+              <label>Last frame (UTC)<select id="manual-end"></select></label>
+              <button id="apply-manual" type="button" class="primary">Use interval</button>
+              <button id="cancel-manual" type="button">Cancel</button>
+            </div>
+            <p id="manual-message" role="status"></p>
+          </section>
+          <p id="interval-note"></p>
+          <section id="assessment" aria-label="Quality checks"></section>
+          <section id="spectral-panel" aria-labelledby="spectrum-title" hidden>
+            <div class="crystal-heading">
+              <h3 id="spectrum-title">Energy spectrum</h3>
+              <div class="spectrum-controls">
+                <label class="spectrum-choice">Spectrum <select id="spectrum-kind"></select></label>
+                <fieldset class="scale-choice">
+                  <legend>Y-axis scale</legend>
+                  <label><input type="radio" name="spectrum-scale" value="linear" checked> Linear</label>
+                  <label><input type="radio" name="spectrum-scale" value="log"> Log</label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="spectrum-plot">
+              <canvas id="spectrum" role="img" aria-label="Count rate versus energy"></canvas>
+              <div id="spectrum-cursor" aria-hidden="true" hidden>
+                <span class="spectrum-cursor-line"></span>
+                <span id="spectrum-cursor-energy"></span>
+              </div>
+            </div>
+            <p id="spectrum-scale-note" role="status" hidden></p>
+          </section>
+        </article>
+      </div>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="procedure-viewer" aria-labelledby="procedure-title">
+    <div class="procedure-viewer-layout">
+      <header class="procedure-header">
+        <div>
+          <h2 id="procedure-title"></h2>
+          <p id="procedure-version"></p>
+        </div>
+        <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      </header>
+      <nav class="procedure-pages" aria-label="Procedure pages">
+        <button id="procedure-previous" type="button">Previous</button>
+        <span id="procedure-page-number" aria-live="polite"></span>
+        <button id="procedure-next" type="button">Next</button>
+      </nav>
+      <div id="procedure-page-scroll" tabindex="0" role="region" aria-label="Procedure page">
+        <img id="procedure-page" alt="">
+        <p id="procedure-error" role="status" hidden>This procedure page could not be loaded.</p>
+      </div>
+    </div>
+  </dialog>
+  <aside id="crackey" aria-label="Crackey the Cracked Crystal">
+    <div id="crackey-tip" class="crackey-tip" hidden>
+      <h2>Crackey the Cracked Crystal</h2>
+      <p id="crackey-message" aria-live="polite"></p>
+    </div>
+    <button id="crackey-toggle" type="button" aria-label="Toggle Crackey’s help" aria-controls="crackey-tip" aria-expanded="false">
+      <img src="crackey.png" alt="" width="82" height="82">
+    </button>
+  </aside>
+</body>
+</html>

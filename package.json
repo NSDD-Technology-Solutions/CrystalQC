@@ -1,0 +1,17 @@
+{
+  "name": "crystalqc",
+  "version": "0.6.2",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test --test-isolation=none",
+    "package": "node package-portable.js"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

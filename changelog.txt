@@ -1,0 +1,102 @@
+CrystalQC changelog
+
+Unreleased - Repository preparation
+- Ignore local PSI and RSI examples, requirements, and agent prompt files.
+- Keep synthetic tests runnable when local spectrum fixtures are absent.
+
+0.6.2 - Detector system labels
+- Label detector system IDs in the overview and review screens.
+- Rename Session score to Detector total score in the review sidebar.
+
+0.6.1 - Typography and spectral feature wording
+- Call unexpected detections spectral features, including the possible-pileup warning.
+- Halve the startup drop prompt's font size. Use Georgia for headings and Arial for other app text and plot labels.
+
+0.6.0 - Crystal quality overview
+- Show all loaded crystals grouped by system after Next, with automatic grades when the suggested intervals support an assessment.
+- Make crystal rows and grade bars open the detector's interval, spectrum, and warning detail.
+- Show NA and a warning indicator when the selected data cannot support a grade. Keep partial check results available for review.
+- Return to the overview from the detail screen and refresh grades when manual intervals are confirmed.
+
+0.5.3 - Energy spectrum cursor
+- Show a vertical cursor and the corresponding energy in keV while the pointer is inside an energy spectrum plot.
+- Support the cursor on linear and logarithmic Y-axis scales.
+
+0.5.2 - Consistent interface typeface
+- Apply the CrystalQC header's Georgia typeface to app text, controls, and plot labels.
+
+0.5.1 - Dark interface refresh
+- Apply a restrained charcoal theme with blue actions, compact detector rows, and matching plot and procedure-viewer controls.
+- Keep warnings in view and move detailed measurements into an expandable Check details section.
+- Keep Crackey's animated help in the bottom-right corner.
+
+0.5.0 - RSI RadAssist import and screening
+- Import legacy RadAssist N42 with one view per virtual gamma detector. Use 1,024-channel spectra, calibrated energies, and detector-specific live and real times.
+- Keep unlabeled survey and calibration records available for inspection without assigning checkout roles or grades.
+- Combine separate scans by RSI instrument and virtual detector ID, then run the shared warning and scoring rules on confirmed checkout scans with usable source and background evidence.
+- Support files up to 64 MiB and store each original recording once per saved session. Continue to open older PSI sessions.
+
+0.4.4 - Tl-208 tolerance and peak screening
+- Use a +/-10% position tolerance for the 2614.5 keV Tl-208 background line and keep +/-2.5% for the other checked peaks.
+- Show each background line's tolerance beside its measured energy.
+- Require anomalous peaks to rise above both flanks after removing the strongest bin from the shape check. Reject weak continuum shoulders and isolated channel spikes.
+
+0.4.3 - Offline procedure viewers
+- Open the PSI PERM v1 and RSI RS-700 v3 cracked crystal checkout procedures separately from the startup screen.
+- Bundle all 13 rendered procedure pages with the portable app, preserving the original figures and layout.
+
+0.4.2 - Spectrum Y-axis scaling
+- Toggle between Linear and Log on all three energy-spectrum views.
+- Show gaps for zero and negative bins in Log and preserve all bins in Linear.
+
+0.4.1 - Time-series interval legend
+- Label green foreground and blue background shading beside the interval plot.
+- Identify the amber draft when editing a foreground or background interval.
+
+0.4.0 - Phase 3 analysis evidence and Phase 4 technician review
+- Show per-crystal scores, graphical selectors, warning counts, and review status for each PERM.
+- Introduce a separate system score based on the equally weighted mean of the confirmed per-crystal scores. Show Pending while any loaded crystal lacks a score.
+- Show measured candidate energies and signal-to-noise ratios for spectral warnings.
+- Add selected-crystal source-on, source-off, and live-time-normalized background-subtracted energy views with negative net bins preserved.
+- Add Crackey's original offline mascot artwork and guidance for import, interval editing, and results.
+
+0.3.1 - Selected PERM interval plot
+- Show only the currently selected PERM's count rate on the interval plot.
+- Keep companion PERM readings available to the background-contamination check.
+
+0.3.0 - PSI background and crystal-damage screening
+- Run the paired checks on confirmed source-on and source-off intervals.
+- Check resolved Bi-214, K-40, and Tl-208 peak positions against the +/-2.5% tolerance.
+- Flag source-off intervals with sustained elevated Cs-137-band counts on the target or companion PERM.
+- Compare spectra using live-time-scaled background subtraction. Screen for unexpected photopeak-like features and separately flag possible pileup near twice the Cs-137 peak energy.
+- Halve the evaluated-check score for each distinct warning. Display unresolved line and unavailable-check status.
+- Plot the confirmed background spectrum and recalculate results when reopening a confirmed session.
+- The screen identifies possible damage for review. Its sensitivity and false-positive rate need validation with known-condition field spectra.
+
+0.2.0 - Manual PSI intervals
+- Set either interval by dragging on the count-rate plot or choosing its first and last recorded frames.
+- Recompute the peak, dead time, and preliminary crystal score when a manual source-on interval is applied.
+- Validate recorded frames and block confirmation when the source-on and source-off intervals overlap.
+- Save manual intervals and continue to reopen sessions from version 0.1.0.
+
+0.1.0 - Initial PSI workflow
+- Read PSI PERM-Mobile N42 exports with .N42 and .XML extensions.
+- Identify the system and target PERM from the export metadata and filename.
+- Decode 1,024-channel spectra and compare target and companion count rates near 662 keV.
+- Suggest sustained source-on and quiet source-off intervals and allow review and confirmation.
+- Group up to eight physical crystals per system and save sessions with byte-for-byte original exports.
+- Check the selected source-on interval for a Cs-137 peak outside +/-2.5% and dead time above 50%.
+- Halve the per-crystal preliminary score for each distinct warning.
+- Add offline Windows packaging and the Start-CrystalQC.cmd launcher.
+
+The 0.1.0 preliminary score covered peak position and dead time.
+Known-condition field validation, checkout-file verification for RSI, and final CSV export are pending.
+
+Development on Windows with Node.js:
+  npm ci
+  npm test
+  npm start
+  npm run package
+
+Use the Windows launcher in the resulting dist folder. Keep the complete
+folder together when transferring it to an offline laptop.
